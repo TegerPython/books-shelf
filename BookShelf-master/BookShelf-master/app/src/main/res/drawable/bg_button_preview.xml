@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    bg_button_preview.xml — Custom "Preview" Button Background
+
+    This is our PRIMARY CUSTOM UI ELEMENT for the project requirement.
+
+    Design choices:
+      • Left-to-right gradient from deep indigo → lighter indigo
+        (creates a sense of depth and action)
+      • Rounded corners (26dp = fully rounded "pill" shape on 52dp height button)
+      • Ripple effect on press — Material Design feedback principle
+      • Slightly elevated in the layout (android:elevation="4dp")
+
+    WHY a StateListDrawable / selector?
+      Android buttons need different visuals for pressed vs normal states.
+      A selector defines drawables per state, and Android picks the right one.
+
+    Structure:
+      <ripple>         — Ripple animation on press (API 21+)
+        <item>         — The actual background shape
+          <shape>      — Rectangle with corners and gradient
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33FFFFFF">
+    <!-- Ripple color: white at 20% opacity — shows a white flash on tap -->
+
+    <item>
+        <shape android:shape="rectangle">
+            <!-- Gradient: left indigo → right lighter indigo -->
+            <gradient
+                android:startColor="@color/button_start"
+                android:endColor="@color/button_end"
+                android:angle="0"
+                android:type="linear" />
+
+            <!-- Pill-shaped corners -->
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+
+</ripple>

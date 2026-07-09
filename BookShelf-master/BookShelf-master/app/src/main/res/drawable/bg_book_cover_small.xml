@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    bg_book_cover_small.xml — Background for book cover thumbnails in RecyclerView cards
+
+    Used as the ImageView background so that:
+      a) Before Glide loads the image, a nice placeholder shape appears
+      b) The rounded left corners of the card are preserved even when the image loads
+         (combined with android:clipToOutline="true" on the ImageView)
+
+    The light grey fill matches the card background but with a subtle difference
+    to indicate "image loading area."
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#E8EAF6" />  <!-- Very light indigo tint -->
+    <!-- Only round the LEFT corners to match the card's left edge -->
+    <corners
+        android:topLeftRadius="12dp"
+        android:bottomLeftRadius="12dp"
+        android:topRightRadius="0dp"
+        android:bottomRightRadius="0dp" />
+</shape>

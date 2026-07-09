@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    menu_book_list.xml — Options Menu for Tab 1 (BookListFragment)
+
+    This satisfies the project requirement for "at least one menu."
+
+    Menu items:
+      1. Search      — SearchView that filters the book list in real-time (Extra Credit)
+      2. Refresh     — Manually re-fetches the book list from the API
+      3. About       — Shows app info in a Toast
+
+    showAsAction="always" = always shown in the toolbar (not hidden in overflow "⋮")
+    showAsAction="never"  = hidden in the overflow menu
+    showAsAction="collapseActionView" combined with ifRoom = shown as icon,
+        expands into a SearchView widget when tapped
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!--
+        Search Item:
+        actionViewClass turns this menu item into a full SearchView widget.
+        When collapsed: shows a magnifying glass icon.
+        When expanded: shows a text input field for filtering.
+    -->
+    <item
+        android:id="@+id/action_search"
+        android:title="Search"
+        android:icon="@android:drawable/ic_menu_search"
+        app:showAsAction="always|collapseActionView"
+        app:actionViewClass="androidx.appcompat.widget.SearchView" />
+
+    <!-- Refresh: reloads the API data -->
+    <item
+        android:id="@+id/action_refresh"
+        android:title="Refresh"
+        android:icon="@android:drawable/ic_menu_rotate"
+        app:showAsAction="ifRoom" />
+
+    <!-- About: shows app information -->
+    <item
+        android:id="@+id/action_about"
+        android:title="About"
+        app:showAsAction="never" />
+
+</menu>

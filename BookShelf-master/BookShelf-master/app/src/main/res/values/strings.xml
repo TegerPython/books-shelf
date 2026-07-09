@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    strings.xml — All user-visible text strings
+
+    WHY externalize strings?
+      1. Localization: create strings-fr.xml, strings-ar.xml etc. for translations
+      2. Easy to update text without touching Java/layout code
+      3. Avoids hardcoded string literals scattered throughout code
+
+    For an Arabic (RTL) localization, create res/values-ar/strings.xml
+    with Arabic translations. The app will automatically use it on Arabic devices.
+-->
+<resources>
+    <!-- App name shown in the launcher and toolbar -->
+    <string name="app_name">BookShelf</string>
+
+    <!-- Tab titles (also set in SectionsPagerAdapter but good to have here) -->
+    <string name="tab_books">📚 Books</string>
+    <string name="tab_details">📖 Details</string>
+
+    <!-- Loading and empty states -->
+    <string name="loading_books">Loading books…</string>
+    <string name="empty_state_error">Could not load books. Pull down to refresh.</string>
+    <string name="empty_state_search">No books match your search.</string>
+
+    <!-- Detail screen labels -->
+    <string name="label_publisher">Publisher: </string>
+    <string name="label_published">Published: </string>
+    <string name="label_pages">Pages: </string>
+    <string name="label_language">Language: </string>
+    <string name="label_description">Description</string>
+    <string name="label_by">By </string>
+
+    <!-- Button text -->
+    <string name="btn_preview">🔍  Preview on Google Books</string>
+
+    <!-- Notification strings -->
+    <string name="notif_success_title">Books Loaded!</string>
+    <string name="notif_error_title">Failed to Load Books</string>
+
+    <!-- Menu item text -->
+    <string name="menu_search">Search</string>
+    <string name="menu_refresh">Refresh</string>
+    <string name="menu_about">About</string>
+    <string name="menu_share">Share Book</string>
+
+    <!-- Content descriptions for accessibility (TalkBack screen reader) -->
+    <string name="cd_book_cover">Book cover image</string>
+    <string name="cd_rating">Star rating</string>
+</resources>

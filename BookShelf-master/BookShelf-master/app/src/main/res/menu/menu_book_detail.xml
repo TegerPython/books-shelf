@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    menu_book_detail.xml — Options Menu for Tab 2 (BookDetailFragment)
+
+    Provides a "Share" action to share the current book with other apps.
+    This is a second distinct menu demonstrating context-appropriate menu design —
+    Tab 1 has search/refresh, Tab 2 has share actions.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Share the current book details via Android share sheet -->
+    <item
+        android:id="@+id/action_share"
+        android:title="Share Book"
+        android:icon="@android:drawable/ic_menu_share"
+        app:showAsAction="ifRoom" />
+
+</menu>

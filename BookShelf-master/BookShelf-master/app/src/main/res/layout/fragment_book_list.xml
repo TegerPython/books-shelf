@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    fragment_book_list.xml — Layout for Tab 1: Book List
+
+    Structure:
+        FrameLayout (root, simple container)
+            └── SwipeRefreshLayout (Pull-to-Refresh wrapper — Extra Credit)
+                    └── RecyclerView (the scrollable book list)
+            └── ProgressBar (loading indicator — shown during AsyncTask)
+            └── TextView (empty state message — shown on error or no results)
+
+    WHY FrameLayout as root?
+        FrameLayout stacks children on top of each other.
+        This lets us overlay the ProgressBar on top of the RecyclerView
+        without complex nesting.
+
+    WHY SwipeRefreshLayout wraps RecyclerView?
+        SwipeRefreshLayout detects a downward pull gesture AT THE TOP of its
+        child scrollable view. It MUST directly wrap the scrollable (RecyclerView).
+        If you put a ProgressBar between them, the pull gesture breaks.
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <!--
+        SwipeRefreshLayout: Wraps the RecyclerView to enable pull-to-refresh.
+        The spinner appears at the top when the user pulls down.
+        Colors are set programmatically in BookListFragment.setupSwipeRefresh().
+    -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipe_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!--
+            RecyclerView: The main list component.
+
+            STRICTLY REQUIRED by project spec — no ListView/ScrollView.
+
+            clipToPadding="false" + paddingBottom = allows the last item to scroll
+            above the navigation bar on edge-to-edge displays.
+        -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp"
+            android:clipToPadding="false"
+            android:scrollbarStyle="outsideOverlay"
+            android:scrollbars="vertical"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!--
+        ProgressBar: Centered loading indicator shown while AsyncTask runs.
+        Visibility is toggled by BookListFragment.showLoading().
+        style="?attr/progressBarStyleLarge" = the large circular Material spinner.
+    -->
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        android:indeterminateTint="@color/colorPrimary" />
+
+    <!--
+        Empty State TextView: Shown when:
+          a) An error occurred during fetching
+          b) The API returned no results for the query
+        Provides user feedback instead of a blank screen.
+    -->
+    <TextView
+        android:id="@+id/tv_empty_state"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="32dp"
+        android:gravity="center"
+        android:text="Loading books..."
+        android:textSize="16sp"
+        android:textColor="@color/text_secondary"
+        android:visibility="gone" />
+
+</FrameLayout>

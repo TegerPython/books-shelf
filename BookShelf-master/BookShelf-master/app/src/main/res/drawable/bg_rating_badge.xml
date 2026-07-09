@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    bg_rating_badge.xml — Rating Badge Background
+
+    A small amber/gold rounded rectangle used as the background for the
+    "★ 4.5" rating chip in each RecyclerView card.
+
+    Design rationale:
+      • Amber color draws the eye — ratings are an important purchase signal
+      • Rounded corners (8dp) make it feel like a badge/chip, not a flat box
+      • Compact padding in the TextView keeps it small and non-intrusive
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Amber/gold fill — evokes warmth and quality -->
+    <solid android:color="@color/rating_badge_color" />
+
+    <!-- Rounded corners for a "chip" or "badge" appearance -->
+    <corners android:radius="8dp" />
+
+</shape>

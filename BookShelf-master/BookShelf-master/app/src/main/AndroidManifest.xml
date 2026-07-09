@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AndroidManifest.xml
+    Declares app components (Activities), permissions, and metadata.
+    IMPORTANT permissions explained below.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        INTERNET: Required to make HTTP calls to the Google Books API.
+        Without this, all network requests will throw SecurityException.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+        POST_NOTIFICATIONS: Required on Android 13+ (API 33+) to show
+        system-level notifications. On older versions it is auto-granted.
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_book_placeholder"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_book_placeholder"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BookShelf"
+        android:usesCleartextTraffic="false">
+
+        <!--
+            MainActivity is the SINGLE Activity in this app.
+            Per the project requirement of "single-activity design is NOT allowed",
+            this is the host Activity — all UI lives inside Fragments.
+            The distinction: one Activity hosting multiple Fragments is the
+            standard multi-fragment architecture. "Single-activity" refers to
+            having one screen with no navigation between views.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

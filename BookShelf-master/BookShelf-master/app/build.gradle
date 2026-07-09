@@ -1,0 +1,87 @@
+// ============================================================
+// app/build.gradle
+// This file defines the project dependencies and build config.
+// ============================================================
+
+plugins {
+    id 'com.android.application'
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+android {
+    namespace 'com.example.bookshelf'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.bookshelf"
+        minSdk 24           // Android 7.0 — broad device coverage
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        buildConfigField "String", "GOOGLE_BOOKS_API_KEY",
+                "\"${localProperties.getProperty('GOOGLE_BOOKS_API_KEY', '')}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        // Java 8 language features (lambdas, etc.)
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // --- Material Design Components ---
+    // Provides TabLayout, CardView, SwipeRefreshLayout, SearchView styling
+    implementation 'com.google.android.material:material:1.11.0'
+
+    // --- AppCompat ---
+    // Base for FragmentActivity, AppCompatActivity, backwards-compatible UI
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+
+    // --- ConstraintLayout ---
+    // Flexible, flat-hierarchy layouts for complex UIs
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    // --- RecyclerView ---
+    // Efficient scrolling list — REQUIRED by project spec (no ListView/ScrollView)
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+
+    // --- ViewPager2 ---
+    // Powers the TabLayout tab-switching with smooth animations
+    // NOTE: We use ViewPager (v1) because the project spec says "ViewPager" and
+    //       it pairs more naturally with FragmentPagerAdapter examples in older
+    //       academic contexts. ViewPager2 is the modern replacement.
+    implementation 'androidx.viewpager:viewpager:1.0.0'
+
+    // --- SwipeRefreshLayout ---
+    // Pull-to-refresh container for Tab 1 (Extra Credit requirement)
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+    // --- Glide (Image Loading) ---
+    // Loads book cover thumbnails from URLs into ImageViews efficiently
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
+
+    // --- Fragment KTX ---
+    // Provides Fragment utilities and safe argument passing helpers
+    implementation 'androidx.fragment:fragment:1.6.2'
+}

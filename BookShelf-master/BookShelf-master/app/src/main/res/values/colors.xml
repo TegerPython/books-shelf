@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    colors.xml — Centralized color definitions
+
+    All colors in the app are defined here, NOT hardcoded in layout files.
+    This makes it easy to:
+      - Update the color scheme in one place
+      - Support dark mode (with a corresponding colors.xml in res/values-night/)
+
+    Design Philosophy for BookShelf:
+      Deep navy (#1A237E) primary — authority and trust, appropriate for a books app
+      Amber (#FFB300) accent — warmth and energy, stands out against navy
+      Light grey background — easy on the eyes for reading
+-->
+<resources>
+    <!-- ── Primary Color (Toolbar, Tabs, Active elements) ── -->
+    <!-- Deep Indigo — evokes library shelves and academic depth -->
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#283593</color>  <!-- Status bar color -->
+
+    <!-- ── Accent Color (FABs, rating badges, highlights) ── -->
+    <!-- Warm Amber — pops against the indigo, reminiscent of book page yellowing -->
+    <color name="colorAccent">#FFB300</color>
+
+    <!-- ── Background Colors ── -->
+    <!-- Light warm grey — less harsh than pure white, easier for reading -->
+    <color name="background">#F5F5F5</color>
+
+    <!-- Card background — white with very slight warmth -->
+    <color name="card_background">#FFFFFF</color>
+
+    <!-- ── Text Colors ── -->
+    <!-- Primary text — near-black for readability (not pure black) -->
+    <color name="text_primary">#212121</color>
+
+    <!-- Secondary text — medium grey for metadata, dates, descriptions -->
+    <color name="text_secondary">#757575</color>
+
+    <!-- ── UI Element Colors ── -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="divider_color">#E0E0E0</color>
+    <color name="ripple_color">#1A3F51B5</color>      <!-- Indigo at 10% opacity -->
+    <color name="tab_text_unselected">#B0BEC5</color>  <!-- Lighter for inactive tabs -->
+    <color name="teal_200">#80CBC4</color>             <!-- Refresh spinner third color -->
+
+    <!-- Rating badge background -->
+    <color name="rating_badge_color">#FF8F00</color>  <!-- Deeper amber for badge -->
+
+    <!-- Button gradient colors -->
+    <color name="button_start">#3F51B5</color>  <!-- Indigo -->
+    <color name="button_end">#7986CB</color>    <!-- Lighter indigo -->
+</resources>
